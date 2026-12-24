@@ -37,7 +37,7 @@ export default function EvalGraph({
   const n = series.length - 1; // number of half-moves
   if (n <= 0) {
     return (
-      <div className="rounded-lg bg-board-panel p-4 text-sm text-neutral-500">
+      <div className="rounded-lg bg-board-panel p-4 text-sm text-neutral-400">
         The winning-chances graph appears once analysis starts.
       </div>
     );
@@ -84,7 +84,7 @@ export default function EvalGraph({
         <h3 className="text-xs font-semibold uppercase tracking-wide text-neutral-400">
           Winning chances
         </h3>
-        <span className="text-[10px] text-neutral-500">White ▲ · Black ▼</span>
+        <span className="text-[10px] text-neutral-400">White ▲ · Black ▼</span>
       </div>
       <svg
         ref={svgRef}

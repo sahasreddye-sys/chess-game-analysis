@@ -1,5 +1,6 @@
 "use client";
 
+import { useDialog } from "@/hooks/useDialog";
 import type { SavedGame } from "@/lib/storage/types";
 
 interface LibraryModalProps {
@@ -29,26 +30,32 @@ function resultBadge(game: SavedGame): { text: string; cls: string } {
 
 /** A list of the signed-in profile's saved games; load one back or delete it. */
 export default function LibraryModal({ open, onClose, games, onLoad, onDelete }: LibraryModalProps) {
+  const dialogRef = useDialog(open, onClose);
   if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
       <div
-        className="flex max-h-[80vh] w-full max-w-lg flex-col rounded-xl bg-board-panel shadow-2xl"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="library-dialog-title"
+        tabIndex={-1}
+        className="modal-in flex max-h-[80vh] w-full max-w-lg flex-col rounded-xl bg-board-panel shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-neutral-700 px-5 py-3">
-          <h2 className="text-base font-semibold text-neutral-100">
-            Saved games <span className="text-neutral-500">({games.length})</span>
+          <h2 id="library-dialog-title" className="text-base font-semibold text-neutral-100">
+            Saved games <span className="text-neutral-400">({games.length})</span>
           </h2>
-          <button onClick={onClose} className="text-neutral-500 hover:text-neutral-300" aria-label="Close">
+          <button onClick={onClose} className="text-neutral-400 hover:text-neutral-100" aria-label="Close">
             ✕
           </button>
         </div>
 
-        <div className="scrollbar-thin flex-1 overflow-y-auto p-3">
+        <div className="scrollbar-thin flex-1 overflow-y-auto overscroll-contain p-3">
           {games.length === 0 ? (
-            <p className="px-2 py-6 text-center text-sm text-neutral-500">
+            <p className="px-2 py-6 text-center text-sm text-neutral-400">
               No saved games yet. Analyze a game and click “Save game”.
             </p>
           ) : (
@@ -70,7 +77,7 @@ export default function LibraryModal({ open, onClose, games, onLoad, onDelete }:
                         )}
                         {g.summary.estimatedElo != null && <span>~{g.summary.estimatedElo}</span>}
                         {!g.finished && <span className="text-classification-inaccuracy">partial</span>}
-                        <span className="text-neutral-600">{fmtDate(g.updatedAt)}</span>
+                        <span className="text-neutral-400">{fmtDate(g.updatedAt)}</span>
                       </div>
                     </button>
                     <button
@@ -80,8 +87,10 @@ export default function LibraryModal({ open, onClose, games, onLoad, onDelete }:
                       Open
                     </button>
                     <button
-                      onClick={() => onDelete(g.id)}
-                      className="text-xs text-neutral-500 hover:text-classification-blunder"
+                      onClick={() => {
+                        if (window.confirm(`Delete ${g.title}?`)) onDelete(g.id);
+                      }}
+                      className="text-xs text-neutral-400 hover:text-classification-blunder"
                       aria-label={`Delete ${g.title}`}
                     >
                       Delete

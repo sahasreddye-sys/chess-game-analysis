@@ -69,7 +69,7 @@ export default function EnginePanel({
 
       {progress.total > 0 && (
         <div>
-          <div className="mb-1 flex justify-between text-xs text-neutral-500">
+          <div className="mb-1 flex justify-between text-xs text-neutral-400">
             <span>
               {progress.done}/{progress.total} positions
             </span>
@@ -77,7 +77,7 @@ export default function EnginePanel({
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-board-panelLight">
             <div
-              className="h-full bg-classification-best transition-all"
+              className="h-full bg-classification-best transition-[width]"
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -103,7 +103,7 @@ export default function EnginePanel({
 
       <div className="rounded-md bg-board-panelLight p-3">
         <div className="flex items-baseline justify-between">
-          <span className="text-xs uppercase tracking-wide text-neutral-500">
+          <span className="text-xs uppercase tracking-wide text-neutral-400">
             Evaluation
           </span>
           <span className="font-mono text-lg font-bold tabular-nums">
@@ -113,22 +113,22 @@ export default function EnginePanel({
         {line && (
           <div className="mt-2 space-y-1 text-xs text-neutral-400">
             <div>
-              <span className="text-neutral-500">Best:</span>{" "}
+              <span className="text-neutral-400">Best:</span>{" "}
               <span className="font-mono text-neutral-200">
                 {prettyUci(line.bestMove)}
               </span>{" "}
-              <span className="text-neutral-600">(depth {line.depth})</span>
+              <span className="text-neutral-400">(depth {line.depth})</span>
             </div>
             {line.pv.length > 0 && (
               <div className="break-words">
-                <span className="text-neutral-500">Line:</span>{" "}
+                <span className="text-neutral-400">Line:</span>{" "}
                 <span className="font-mono">{line.pv.slice(0, 8).join(" ")}</span>
               </div>
             )}
           </div>
         )}
         {!line && status === "analyzing" && (
-          <p className="mt-2 text-xs text-neutral-500">Waiting for this position…</p>
+          <p className="mt-2 text-xs text-neutral-400">Waiting for this position…</p>
         )}
       </div>
     </div>

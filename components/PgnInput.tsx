@@ -44,7 +44,7 @@ export default function PgnInput({ onAnalyze, error }: PgnInputProps) {
         onChange={(e) => setPgn(e.target.value)}
         placeholder="Paste one or more game PGNs here…"
         spellCheck={false}
-        className="h-40 w-full resize-y rounded-md border border-neutral-700 bg-[#1b1a18] p-3 font-mono text-sm text-neutral-200 outline-none focus:border-classification-best"
+        className="h-40 w-full resize-y rounded-md border border-neutral-700 bg-[#1b1a18] p-3 font-mono text-sm text-neutral-200 focus:border-classification-best"
       />
 
       {error && (

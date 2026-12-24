@@ -366,7 +366,7 @@ export default function Home() {
                 (explorer.active ? (
                   <span className="text-xs font-medium text-classification-great">Variation</span>
                 ) : (
-                  <span className="text-xs text-neutral-500">
+                  <span className="text-xs text-neutral-400">
                     Ply {review.ply} / {activeGame.game.positions.length - 1}
                   </span>
                 ))}

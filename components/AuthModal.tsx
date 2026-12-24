@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useDialog } from "@/hooks/useDialog";
 import type { Account } from "@/lib/storage/types";
 
 interface AuthModalProps {
@@ -37,8 +38,6 @@ export default function AuthModal({
   const [pin, setPin] = useState("");
   const [busy, setBusy] = useState(false);
 
-  if (!open) return null;
-
   const reset = () => {
     setCreating(false);
     setName("");
@@ -52,6 +51,9 @@ export default function AuthModal({
     reset();
     onClose();
   };
+
+  const dialogRef = useDialog(open, close);
+  if (!open) return null;
 
   const handleSelect = async (acc: Account) => {
     clearError();
@@ -92,20 +94,25 @@ export default function AuthModal({
       onClick={close}
     >
       <div
-        className="w-full max-w-sm rounded-xl bg-board-panel p-5 shadow-2xl"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profile-dialog-title"
+        tabIndex={-1}
+        className="modal-in w-full max-w-sm rounded-xl bg-board-panel p-5 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-base font-semibold text-neutral-100">
+          <h2 id="profile-dialog-title" className="text-base font-semibold text-neutral-100">
             {creating ? "New profile" : "Choose a profile"}
           </h2>
-          <button onClick={close} className="text-neutral-500 hover:text-neutral-300" aria-label="Close">
+          <button onClick={close} className="text-neutral-400 hover:text-neutral-100" aria-label="Close">
             ✕
           </button>
         </div>
 
         {error && (
-          <p className="mb-3 rounded-md bg-classification-blunder/15 px-3 py-2 text-sm text-classification-blunder">
+          <p role="alert" className="mb-3 rounded-md bg-classification-blunder/15 px-3 py-2 text-sm text-[#f08a87]">
             {error}
           </p>
         )}
@@ -114,7 +121,7 @@ export default function AuthModal({
           <>
             <div className="mb-3 space-y-2">
               {accounts.length === 0 && (
-                <p className="text-sm text-neutral-500">
+                <p className="text-sm text-neutral-400">
                   No profiles yet. Create one to start saving games.
                 </p>
               )}
@@ -131,13 +138,16 @@ export default function AuthModal({
                       </span>
                       <span className="text-sm text-neutral-100">{acc.name}</span>
                       {acc.id === currentAccountId && (
-                        <span className="text-xs text-neutral-500">(current)</span>
+                        <span className="text-xs text-neutral-400">(current)</span>
                       )}
-                      {acc.pinHash && <span className="text-xs text-neutral-500">· PIN</span>}
+                      {acc.pinHash && <span className="text-xs text-neutral-400">· PIN</span>}
                     </button>
                     <button
-                      onClick={() => onDelete(acc.id)}
-                      className="ml-2 text-xs text-neutral-500 hover:text-classification-blunder"
+                      onClick={() => {
+                        if (window.confirm(`Delete ${acc.name} and its saved games?`)) onDelete(acc.id);
+                      }}
+                      aria-label={`Delete ${acc.name}`}
+                      className="ml-2 text-xs text-neutral-400 hover:text-classification-blunder"
                     >
                       Delete
                     </button>
@@ -152,7 +162,8 @@ export default function AuthModal({
                         onChange={(e) => setPin(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleUnlock()}
                         placeholder="PIN"
-                        className="flex-1 rounded border border-neutral-700 bg-[#1b1a18] px-2 py-1 text-sm text-neutral-200 outline-none focus:border-classification-best"
+                        aria-label={`PIN for ${acc.name}`}
+                        className="flex-1 rounded border border-neutral-700 bg-[#1b1a18] px-2 py-1 text-sm text-neutral-200 focus:border-classification-best"
                       />
                       <button
                         onClick={handleUnlock}
@@ -181,30 +192,32 @@ export default function AuthModal({
         {creating && (
           <div className="space-y-3">
             <div>
-              <label className="mb-1 block text-xs uppercase tracking-wide text-neutral-500">
+              <label htmlFor="profile-name" className="mb-1 block text-xs uppercase tracking-wide text-neutral-400">
                 Profile name
               </label>
               <input
+                id="profile-name"
                 value={name}
                 autoFocus
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Maya"
-                className="w-full rounded-md border border-neutral-700 bg-[#1b1a18] px-3 py-2 text-sm text-neutral-200 outline-none focus:border-classification-best"
+                className="w-full rounded-md border border-neutral-700 bg-[#1b1a18] px-3 py-2 text-sm text-neutral-200 focus:border-classification-best"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs uppercase tracking-wide text-neutral-500">
+              <label htmlFor="profile-pin" className="mb-1 block text-xs uppercase tracking-wide text-neutral-400">
                 PIN (optional, soft lock)
               </label>
               <input
                 type="password"
                 inputMode="numeric"
+                id="profile-pin"
                 value={newPin}
                 onChange={(e) => setNewPin(e.target.value)}
                 placeholder="Leave blank for no PIN"
-                className="w-full rounded-md border border-neutral-700 bg-[#1b1a18] px-3 py-2 text-sm text-neutral-200 outline-none focus:border-classification-best"
+                className="w-full rounded-md border border-neutral-700 bg-[#1b1a18] px-3 py-2 text-sm text-neutral-200 focus:border-classification-best"
               />
-              <p className="mt-1 text-xs text-neutral-600">
+              <p className="mt-1 text-xs text-neutral-400">
                 A convenience lock only — not real security. Data stays in this browser.
               </p>
             </div>

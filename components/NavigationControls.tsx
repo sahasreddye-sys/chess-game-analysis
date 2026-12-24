@@ -84,7 +84,7 @@ export default function NavigationControls({
   }, [disabled, onStart, onPrevious, onNext, onEnd, onFlip]);
 
   const btn =
-    "grid place-items-center rounded-md bg-board-panelLight px-3 py-2 text-neutral-200 transition enabled:hover:bg-neutral-600 disabled:cursor-not-allowed disabled:opacity-40";
+    "grid place-items-center rounded-md bg-board-panelLight px-3 py-2 text-neutral-200 transition-[background-color,transform] duration-150 enabled:hover:bg-neutral-600 enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40";
 
   return (
     <div className="flex w-full flex-wrap items-center gap-2">

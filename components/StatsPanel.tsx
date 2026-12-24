@@ -41,7 +41,7 @@ function PhaseRow({
       <span className="text-neutral-400">{label}</span>
       <span className="flex items-center gap-3 font-mono">
         <span className="text-neutral-100">{acc === null ? "—" : `${acc.toFixed(0)}%`}</span>
-        <span className="w-12 text-right text-neutral-500">{elo === null ? "" : `~${elo}`}</span>
+        <span className="w-12 text-right text-neutral-400">{elo === null ? "" : `~${elo}`}</span>
       </span>
     </div>
   );
@@ -56,13 +56,13 @@ function SideColumn({ name, s }: { name: string; s: SideStats }) {
         </h3>
         <span className={`text-2xl font-bold ${accColor(s.accuracy)}`}>
           {s.accuracy.toFixed(0)}
-          <span className="text-sm text-neutral-500">%</span>
+          <span className="text-sm text-neutral-400">%</span>
         </span>
       </div>
 
       {/* Estimated performance rating */}
       <div className="mb-3 flex items-center justify-between rounded-md bg-board-panelLight px-3 py-2">
-        <span className="text-xs uppercase tracking-wide text-neutral-500">
+        <span className="text-xs uppercase tracking-wide text-neutral-400">
           Est. performance
         </span>
         <span className="text-right">
@@ -93,7 +93,7 @@ function SideColumn({ name, s }: { name: string; s: SideStats }) {
       <Stat label="Mistakes" value={`${s.mistakes}`} />
       <Stat label="Blunders" value={`${s.blunders}`} />
 
-      <div className="mt-3 flex items-center justify-between text-xs uppercase tracking-wide text-neutral-500">
+      <div className="mt-3 flex items-center justify-between text-xs uppercase tracking-wide text-neutral-400">
         <span>Phase</span>
         <span className="flex gap-3">
           <span>Accuracy</span>

@@ -82,7 +82,7 @@ export default function HighlightsPanel({ highlights, onJumpToPly }: HighlightsP
 
   if (nothing) {
     return (
-      <div className="rounded-lg bg-board-panel p-4 text-sm text-neutral-500">
+      <div className="rounded-lg bg-board-panel p-4 text-sm text-neutral-400">
         No standout moments — a steady, even game.
       </div>
     );
@@ -102,7 +102,7 @@ export default function HighlightsPanel({ highlights, onJumpToPly }: HighlightsP
             Missed opportunities
           </h3>
           {missedOpportunities.length === 0 ? (
-            <p className="text-sm text-neutral-500">None — you converted your chances.</p>
+            <p className="text-sm text-neutral-400">None — you converted your chances.</p>
           ) : (
             <div className="space-y-1">
               {missedOpportunities.map((h) => (
@@ -117,7 +117,7 @@ export default function HighlightsPanel({ highlights, onJumpToPly }: HighlightsP
             Tactical moments
           </h3>
           {tacticalSequences.length === 0 ? (
-            <p className="text-sm text-neutral-500">No major tactics detected.</p>
+            <p className="text-sm text-neutral-400">No major tactics detected.</p>
           ) : (
             <div className="space-y-1">
               {tacticalSequences.map((h) => (

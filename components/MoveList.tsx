@@ -66,7 +66,7 @@ export default function MoveList({
 
       <div className="scrollbar-thin flex-1 overflow-y-auto px-2 py-2">
         {plies.length === 0 ? (
-          <p className="px-2 py-4 text-sm text-neutral-500">No game loaded yet.</p>
+          <p className="px-2 py-4 text-sm text-neutral-400">No game loaded yet.</p>
         ) : (
           <ol className="text-sm">
             {rows.map((row) => (
@@ -74,7 +74,7 @@ export default function MoveList({
                 key={row.moveNumber}
                 className="grid grid-cols-[2.5rem_1fr_1fr] items-center gap-1 rounded px-1 py-0.5"
               >
-                <span className="text-right text-neutral-500">{row.moveNumber}.</span>
+                <span className="text-right text-neutral-400">{row.moveNumber}.</span>
                 <MoveCell
                   ply={row.white}
                   currentPly={currentPly}

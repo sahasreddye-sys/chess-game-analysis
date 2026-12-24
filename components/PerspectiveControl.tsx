@@ -24,7 +24,7 @@ export default function PerspectiveControl({
         value={username}
         onChange={(e) => setUsername(e.target.value)}
         placeholder="Your name (optional)"
-        className="rounded-md border border-neutral-700 bg-[#1b1a18] px-2 py-1 text-sm text-neutral-200 outline-none focus:border-classification-best"
+        className="rounded-md border border-neutral-700 bg-[#1b1a18] px-2 py-1 text-sm text-neutral-200 focus:border-classification-best"
       />
       <div className="flex overflow-hidden rounded-md border border-neutral-700">
         {(["w", "b"] as const).map((c) => (
@@ -42,7 +42,7 @@ export default function PerspectiveControl({
         ))}
       </div>
       {username.trim() && (
-        <span className="text-xs text-neutral-500">
+        <span className="text-xs text-neutral-400">
           (name match overrides the toggle per game)
         </span>
       )}

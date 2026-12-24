@@ -10,6 +10,34 @@ body {
   @apply bg-[#1e1c1a] text-neutral-100 antialiased;
 }
 
+/* Keyboard focus, visible on both the dark panels and the green buttons. */
+:focus-visible {
+  outline: 2px solid #b7d98b;
+  outline-offset: 2px;
+}
+[role="dialog"]:focus-visible {
+  outline: none;
+}
+
+.modal-in {
+  animation: modal-in 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Thin custom scrollbar for the move list */
 .scrollbar-thin::-webkit-scrollbar {
   width: 8px;

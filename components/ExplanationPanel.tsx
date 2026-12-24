@@ -34,13 +34,13 @@ export default function ExplanationPanel({
       </h2>
 
       {!hasGame && (
-        <p className="text-sm text-neutral-500">
+        <p className="text-sm text-neutral-400">
           Load a game to see move-by-move feedback.
         </p>
       )}
 
       {hasGame && !moveSan && (
-        <p className="text-sm text-neutral-500">
+        <p className="text-sm text-neutral-400">
           Step forward to review each move.
         </p>
       )}
@@ -67,13 +67,13 @@ export default function ExplanationPanel({
 
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div className="rounded bg-board-panelLight p-2">
-              <div className="text-neutral-500">Eval swing</div>
+              <div className="text-neutral-400">Eval swing</div>
               <div className="font-mono text-classification-blunder">
                 −{explanation.evalSwing.toFixed(2)}
               </div>
             </div>
             <div className="rounded bg-board-panelLight p-2">
-              <div className="text-neutral-500">Better move</div>
+              <div className="text-neutral-400">Better move</div>
               <div className="font-mono text-classification-best">
                 {explanation.bestMoveSan ?? "—"}
               </div>
@@ -82,7 +82,7 @@ export default function ExplanationPanel({
 
           {explanation.pvSan.length > 0 && (
             <div className="text-xs text-neutral-400">
-              <span className="text-neutral-500">Engine line:</span>{" "}
+              <span className="text-neutral-400">Engine line:</span>{" "}
               <span className="font-mono">{explanation.pvSan.join(" ")}</span>
             </div>
           )}

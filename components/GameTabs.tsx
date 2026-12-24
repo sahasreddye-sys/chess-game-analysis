@@ -29,7 +29,7 @@ export default function GameTabs({ games, activeIndex, onSelect }: GameTabsProps
             title={g.label}
           >
             <span className="max-w-[160px] truncate font-medium">{g.label}</span>
-            <span className={active ? "text-black/70" : "text-neutral-500"}>
+            <span className={active ? "text-black/70" : "text-neutral-400"}>
               {g.finished ? "done" : `${pct}%`}
             </span>
           </button>

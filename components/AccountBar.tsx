@@ -36,7 +36,7 @@ export default function AccountBar({
           </span>
           <div className="leading-tight">
             <div className="text-sm font-medium text-neutral-100">{account.name}</div>
-            <button onClick={onSignOut} className="text-xs text-neutral-500 hover:text-neutral-300">
+            <button onClick={onSignOut} className="text-xs text-neutral-400 hover:text-neutral-100">
               Sign out
             </button>
           </div>
@@ -65,7 +65,7 @@ export default function AccountBar({
             onClick={onOpenLibrary}
             className="rounded-md border border-neutral-700 px-3 py-1.5 text-sm text-neutral-200 hover:bg-board-panelLight"
           >
-            Saved games <span className="text-neutral-500">({gamesCount})</span>
+            Saved games <span className="text-neutral-400">({gamesCount})</span>
           </button>
           <button
             onClick={onSave}

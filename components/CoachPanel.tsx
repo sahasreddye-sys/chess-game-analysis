@@ -58,7 +58,7 @@ export default function CoachPanel({ report, onJumpToPly }: CoachPanelProps) {
                   className="flex w-full items-center justify-between gap-2 py-1.5 text-left text-sm font-medium text-neutral-100"
                 >
                   <span>{item.q}</span>
-                  <span className="text-neutral-500">{isOpen ? "–" : "+"}</span>
+                  <span className="text-neutral-400">{isOpen ? "–" : "+"}</span>
                 </button>
                 {isOpen && (
                   <div className="pb-2 text-sm text-neutral-300">

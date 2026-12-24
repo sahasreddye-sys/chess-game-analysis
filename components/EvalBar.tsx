@@ -28,7 +28,8 @@ export default function EvalBar({ line, orientation }: EvalBarProps) {
     <div
       className="relative h-full w-full overflow-hidden rounded bg-neutral-900"
       title={label ? `Evaluation: ${label}` : "Evaluating…"}
-      aria-label={`Evaluation ${label}`}
+      role="img"
+      aria-label={label ? `Evaluation ${label}` : "Evaluation not ready"}
     >
       {/* White's portion. */}
       <div

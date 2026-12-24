@@ -97,7 +97,7 @@ export default function InsightsPanel({ insights, onJumpToPly }: InsightsPanelPr
           </ul>
           {insights.puzzleThemes.length > 0 && (
             <div className="mt-3">
-              <div className="mb-1 text-xs uppercase tracking-wide text-neutral-500">
+              <div className="mb-1 text-xs uppercase tracking-wide text-neutral-400">
                 Suggested puzzle themes
               </div>
               <div className="flex flex-wrap gap-1.5">

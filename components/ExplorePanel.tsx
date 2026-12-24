@@ -100,7 +100,7 @@ export default function ExplorePanel({
       </div>
 
       {!hasGame && (
-        <p className="text-sm text-neutral-500">Load a game to explore variations.</p>
+        <p className="text-sm text-neutral-400">Load a game to explore variations.</p>
       )}
 
       {hasGame && (
@@ -130,7 +130,7 @@ export default function ExplorePanel({
               </div>
               <div className="flex flex-wrap gap-x-1 gap-y-0.5 text-sm">
                 {line.length === 0 ? (
-                  <span className="text-xs text-neutral-500">
+                  <span className="text-xs text-neutral-400">
                     Branch point — drag a piece or play the engine line.
                   </span>
                 ) : (
@@ -149,22 +149,22 @@ export default function ExplorePanel({
               </div>
             </div>
           ) : (
-            <p className="text-xs text-neutral-500">
+            <p className="text-xs text-neutral-400">
               Drag any piece on the board to try a move, or click the engine&apos;s line below to
               see what it would have played.
             </p>
           )}
 
           <div className="flex items-center justify-between rounded-md bg-board-panelLight px-3 py-2">
-            <span className="text-xs uppercase tracking-wide text-neutral-500">
-              Evaluation {thinking && <span className="text-neutral-600">· thinking…</span>}
+            <span className="text-xs uppercase tracking-wide text-neutral-400">
+              Evaluation {thinking && <span className="text-neutral-400">· thinking…</span>}
             </span>
             <span className="font-mono text-lg font-bold tabular-nums">{formatEval(evalLine)}</span>
           </div>
 
           <div>
             <div className="mb-1 flex items-center justify-between">
-              <span className="text-xs uppercase tracking-wide text-neutral-500">Best line</span>
+              <span className="text-xs uppercase tracking-wide text-neutral-400">Best line</span>
               <button
                 onClick={() => pv.length && onPlayUci(pv.slice(0, 1))}
                 disabled={pv.length === 0}
@@ -174,7 +174,7 @@ export default function ExplorePanel({
               </button>
             </div>
             {pvTokens.length === 0 ? (
-              <p className="text-xs text-neutral-500">No line yet for this position.</p>
+              <p className="text-xs text-neutral-400">No line yet for this position.</p>
             ) : (
               <div className="flex flex-wrap gap-x-1 gap-y-0.5 rounded-md bg-board-panelLight p-2 text-sm">
                 {pvTokens.map((t, i) => (

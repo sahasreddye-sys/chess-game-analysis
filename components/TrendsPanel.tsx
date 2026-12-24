@@ -9,7 +9,7 @@ interface TrendsPanelProps {
 function Card({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="rounded-lg bg-board-panel p-4">
-      <div className="text-xs uppercase tracking-wide text-neutral-500">{label}</div>
+      <div className="text-xs uppercase tracking-wide text-neutral-400">{label}</div>
       <div className="mt-1 text-2xl font-bold text-neutral-100">{value}</div>
       {sub && <div className="text-xs text-neutral-400">{sub}</div>}
     </div>
@@ -48,7 +48,7 @@ export default function TrendsPanel({ trends }: TrendsPanelProps) {
             Most common weaknesses
           </h3>
           {trends.topWeaknesses.length === 0 ? (
-            <p className="text-sm text-neutral-500">No recurring weaknesses detected.</p>
+            <p className="text-sm text-neutral-400">No recurring weaknesses detected.</p>
           ) : (
             <ul className="space-y-2">
               {trends.topWeaknesses.map((w) => (
@@ -76,7 +76,7 @@ export default function TrendsPanel({ trends }: TrendsPanelProps) {
           <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-neutral-400">
             Blunder heatmap
           </h3>
-          <p className="mb-2 text-xs text-neutral-500">
+          <p className="mb-2 text-xs text-neutral-400">
             Squares where your blunders landed.
           </p>
           <div className="grid aspect-square w-full max-w-[260px] grid-cols-8 overflow-hidden rounded">
@@ -115,7 +115,7 @@ export default function TrendsPanel({ trends }: TrendsPanelProps) {
         </h3>
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-xs uppercase tracking-wide text-neutral-500">
+            <tr className="text-left text-xs uppercase tracking-wide text-neutral-400">
               <th className="py-1">Opening</th>
               <th className="py-1 text-right">Games</th>
               <th className="py-1 text-right">Accuracy</th>
